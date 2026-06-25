@@ -1,79 +1,74 @@
-# Webvory DevOps Assignment
+Webvory DevOps Assignment (Production Ready)
+👩‍💻 Candidate
 
-## Project Overview
+Ishika Kamble
 
-This project demonstrates deployment of a FastAPI application using Docker Compose with:
+🚀 Project Overview
 
-* FastAPI
-* PostgreSQL
-* Redis
-* NGINX Reverse Proxy
+This project demonstrates a production-style DevOps setup using:
 
-## Services
-
-### FastAPI
-
-Application endpoint:
-http://localhost
-
-Health endpoint:
-http://localhost/health
-
-### PostgreSQL
-
-Database container running on port 5432
-
-### Redis
-
-Cache container running on port 6379
-
-### NGINX
-
-Acts as reverse proxy for FastAPI
-
-## Run Application
-
-docker compose up -d
-
-## Health Check
-
-http://localhost/health
-
-Expected Response:
-
+FastAPI backend
+Docker containerization
+Docker Compose multi-service architecture
+PostgreSQL database
+Redis cache
+NGINX reverse proxy
+GitHub Actions CI pipeline
+🏗 Architecture
+User → NGINX → FastAPI → PostgreSQL / Redis
+⚙️ Tech Stack
+FastAPI (Python)
+Docker & Docker Compose
+PostgreSQL
+Redis
+NGINX
+GitHub Actions (CI/CD)
+🚀 How to Run Locally
+docker-compose up --build
+🌐 Services
+Service	URL
+Application	http://localhost
+FastAPI	http://localhost:8000
+Health Check	http://localhost:8000/health
+🩺 Health Check Response
 {
-"status": "healthy"
+  "status": "healthy",
+  "service": "fastapi"
 }
+🐳 Docker Services
+FastAPI App
+PostgreSQL Database
+Redis Cache
+NGINX Reverse Proxy
+🔄 CI/CD Pipeline
 
-## Security Measures
+GitHub Actions automatically:
 
-* Environment variables stored in .env
-* Reverse proxy using NGINX
-* Docker container isolation
-* Restart policy enabled
+Builds Docker image
+Runs container test
 
-## SSL Strategy
+Triggered on every push to main branch.
 
-For production deployment:
+🛡 Production Considerations
+✔ Restart Policy
 
-* Purchase domain
-* Configure DNS
-* Install Certbot
-* Generate Let's Encrypt certificate
-* Configure HTTPS in NGINX
+Containers should use:
 
-## Logging Strategy
+restart: always
+✔ Logging Strategy
+Container logs via Docker logs
+Centralized logging can be added using ELK stack (future upgrade)
+✔ Backup Strategy
+PostgreSQL data should be backed up using volume snapshots or cron jobs
+🔐 Security Notes
+Environment variables stored in .env
+NGINX used as reverse proxy
+Services isolated using Docker network
+📊 Future Improvements
+Add HTTPS using Let's Encrypt
+Deploy on AWS / VPS
+Add monitoring (Prometheus + Grafana)
+Zero downtime deployment
+👨‍💻 Author
 
-* Docker logs
-* NGINX access logs
-* FastAPI stdout logs
-
-## Backup Strategy
-
-PostgreSQL backups using pg_dump
-
-Redis backups using RDB snapshots
-
-## CI/CD
-
-GitHub Actions builds Docker image automatically on push.
+Ishika Kamble
